@@ -71,8 +71,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       {
         title: 'CERTICOS BOOKS',
       },
+      {
+        name: 'description',
+        content:
+          '카카오 책 검색 API로 책을 검색하고 찜할 수 있는 CERTICOS BOOKS',
+      },
     ],
     links: [
+      { rel: 'icon', type: 'image/png', href: '/icon_book.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',

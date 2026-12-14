@@ -1,6 +1,9 @@
 import { getRouteApi } from '@tanstack/react-router';
 import type { FC } from 'react';
 import EmptyState from '#/components/common/EmptyState';
+import ErrorState from '#/components/common/ErrorState';
+import LoadingIndicator from '#/components/common/LoadingIndicator';
+import MESSAGES from '#/constants/messages';
 import BookList from '#/features/books/components/BookList';
 import ResultCount from '#/features/books/components/ResultCount';
 import useInfiniteScroll from '#/hooks/useInfiniteScroll';
@@ -19,8 +22,17 @@ const routeApi = getRouteApi('/');
 const SearchPage: FC = () => {
   const { query, target } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data, isSuccess, hasNextPage, isFetchingNextPage, fetchNextPage } =
-    useSearchBooks({ query: query ?? '', target });
+  const {
+    data,
+    isSuccess,
+    isLoading,
+    isError,
+    isFetchNextPageError,
+    hasNextPage,
+    isFetchingNextPage,
+    fetchNextPage,
+    refetch,
+  } = useSearchBooks({ query: query ?? '', target });
   const loadMoreRef = useInfiniteScroll({
     hasMore: hasNextPage,
     isLoading: isFetchingNextPage,
@@ -40,8 +52,18 @@ const SearchPage: FC = () => {
     navigate({ search: { query: keyword, target: detailTarget } });
   };
 
+  const handleRetry = () => {
+    refetch();
+  };
+
+  const handleRetryNextPage = () => {
+    fetchNextPage();
+  };
+
   const books = data?.books ?? [];
   const isEmpty = !query || (isSuccess && !books.length);
+  /** 첫 페이지부터 실패했을 때. 다음 페이지만 실패했으면 목록은 두고 목록 아래에 알린다 */
+  const isFirstPageError = isError && !isFetchNextPageError;
 
   return (
     <>
@@ -63,12 +85,28 @@ const SearchPage: FC = () => {
         <ResultCount label="도서 검색 결과" count={data?.totalCount ?? 0} />
       </div>
       {isEmpty && (
-        <EmptyState message="검색된 결과가 없습니다." className="mt-30" />
+        <EmptyState message={MESSAGES.EMPTY_SEARCH_RESULT} className="mt-30" />
+      )}
+      {isLoading && <LoadingIndicator className="mt-30" />}
+      {isFirstPageError && (
+        <ErrorState
+          message={MESSAGES.SEARCH_ERROR}
+          onRetry={handleRetry}
+          className="mt-30"
+        />
       )}
       {!!books.length && (
         <div className="mt-9">
           <BookList books={books} />
           <div ref={loadMoreRef} aria-hidden />
+          {isFetchingNextPage && <LoadingIndicator className="py-8" />}
+          {isFetchNextPageError && (
+            <ErrorState
+              message={MESSAGES.SEARCH_ERROR}
+              onRetry={handleRetryNextPage}
+              className="py-8"
+            />
+          )}
         </div>
       )}
     </>

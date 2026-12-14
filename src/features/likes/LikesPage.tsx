@@ -1,6 +1,7 @@
 import { useAtomValue } from 'jotai';
 import { type FC, useState } from 'react';
 import EmptyState from '#/components/common/EmptyState';
+import MESSAGES from '#/constants/messages';
 import PAGING from '#/constants/paging';
 import BookList from '#/features/books/components/BookList';
 import ResultCount from '#/features/books/components/ResultCount';
@@ -36,7 +37,7 @@ const LikesPage: FC = () => {
           <div ref={loadMoreRef} aria-hidden />
         </div>
       ) : (
-        <EmptyState message="찜한 책이 없습니다." className="mt-30" />
+        <EmptyState message={MESSAGES.EMPTY_LIKED_BOOKS} className="mt-30" />
       )}
     </>
   );
