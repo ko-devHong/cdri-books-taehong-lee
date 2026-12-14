@@ -17,7 +17,7 @@ const Header: FC = () => {
         <h1 className="pt-6 text-text-primary text-title1">
           <Link to="/">CERTICOS BOOKS</Link>
         </h1>
-        <nav className="ml-[400px] flex items-start gap-14 pt-[27px]">
+        <nav className="ml-100 flex items-start gap-14 pt-6.75">
           {NAV_ITEMS.map(({ to, label }) => (
             <Link
               key={to}
