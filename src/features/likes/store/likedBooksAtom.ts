@@ -1,6 +1,6 @@
+import { atomWithStorage, createJSONStorage } from 'jotai/utils';
 import type { Book } from '#/api/books/models';
 import STORAGE_KEYS from '#/constants/storageKeys';
-import { atomWithStorage, createJSONStorage } from 'jotai/utils';
 
 /**
  * @description 찜한 책 목록(최근에 찜한 순서). 찜한 시점의 책 정보를 그대로 저장하므로 지금 API 결과와 다를 수 있다.
