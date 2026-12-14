@@ -1,7 +1,9 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
+import { type InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
+import { uniqBy } from 'es-toolkit';
 import { searchBooks } from '#/api/books';
 import type { SearchBookParams, SearchBookResponse } from '#/api/books/models';
 import QUERY_KEYS from '#/constants/queryKeys';
+import { getBookId } from '#/features/books/utils/book';
 
 const SEARCH_BOOK_PAGING = {
   /** 피그마 주석: 페이지당 10개 아이템 */
@@ -17,6 +19,17 @@ const getNextPageParam = (
   lastPage: SearchBookResponse,
   lastPageParam: number,
 ) => (lastPage.meta.is_end ? undefined : lastPageParam + 1);
+
+/**
+ * @description 불러온 페이지를 책 목록 하나로 합친다. 페이지가 달라도 같은 책이 다시 올 수 있어서 중복을 뺀다
+ */
+const selectBooks = (data: InfiniteData<SearchBookResponse>) => ({
+  books: uniqBy(
+    data.pages.flatMap((page) => page.documents),
+    getBookId,
+  ),
+  totalCount: data.pages[0]?.meta.total_count ?? 0,
+});
 
 /**
  * @description 검색어와 검색 대상으로 책을 10개씩 이어서 불러온다. 검색어가 없으면 요청하지 않는다
@@ -40,9 +53,10 @@ const useSearchBooks = ({
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages, lastPageParam) =>
       getNextPageParam(lastPage, lastPageParam),
+    select: selectBooks,
     enabled: !!query,
   });
 };
 
-export { getNextPageParam, SEARCH_BOOK_PAGING };
+export { getNextPageParam, SEARCH_BOOK_PAGING, selectBooks };
 export default useSearchBooks;

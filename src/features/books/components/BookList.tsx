@@ -1,5 +1,6 @@
 import type { FC } from 'react';
 import type { Book } from '#/api/books/models';
+import { getBookId } from '../utils/book';
 import BookListItem from './BookListItem';
 
 interface BookListProps {
@@ -13,7 +14,7 @@ const BookList: FC<BookListProps> = ({ books }) => {
   return (
     <ul>
       {books.map((book) => (
-        <BookListItem key={book.isbn} book={book} />
+        <BookListItem key={getBookId(book)} book={book} />
       ))}
     </ul>
   );
