@@ -103,3 +103,34 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 }
+
+/* 상세보기 펼침·접힘(BOOK_DETAIL_TRANSITION): 줄 높이가 바뀌는 동안 넘치는 부분을 잘라 아코디언처럼 펼친다 */
+::view-transition-group(.book-detail) {
+  overflow: clip;
+}
+
+::view-transition-group(.book-detail),
+::view-transition-old(.book-detail),
+::view-transition-new(.book-detail) {
+  animation-duration: 300ms;
+  /* 상세 검색 팝업의 Tailwind ease-out과 같은 곡선 */
+  animation-timing-function: var(--ease-out);
+}
+
+/* 상세보기 버튼은 같은 요소가 그대로 남으므로, 이전 스냅샷은 숨기고 화살표가 회전하는 현재 화면만 보여 준다 */
+::view-transition-old(.book-detail-button) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(.book-detail-button) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.book-detail),
+  ::view-transition-old(.book-detail),
+  ::view-transition-new(.book-detail) {
+    animation: none;
+  }
+}

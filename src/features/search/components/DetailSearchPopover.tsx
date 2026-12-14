@@ -86,9 +86,10 @@ const DetailSearchPopover: FC<DetailSearchPopoverProps> = ({
       <PopoverTrigger className="rounded-lg border border-text-subtitle p-2.5 text-body2 text-text-subtitle">
         상세검색
       </PopoverTrigger>
+      {/* 피그마 프로토타입: 열 때 위에서 들어오고 닫을 때 위로 나간다 (Ease out, 300ms) */}
       <PopoverContent
         sideOffset={15}
-        className="relative w-90 rounded-lg border-0 px-6 pt-9 pb-9 shadow-[0_4px_14px_6px_rgba(151,151,151,0.15)]"
+        className="relative w-90 rounded-lg border-0 px-6 pt-9 pb-9 shadow-[0_4px_14px_6px_rgba(151,151,151,0.15)] duration-300 ease-out"
       >
         <button
           type="button"

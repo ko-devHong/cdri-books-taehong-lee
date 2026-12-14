@@ -1,5 +1,6 @@
-import type { FC } from 'react';
+import { type FC, ViewTransition } from 'react';
 import type { Book } from '#/api/books/models';
+import { BOOK_DETAIL_TRANSITION } from '#/constants/viewTransitions';
 import { getBookId } from '../utils/book';
 import BookListItem from './BookListItem';
 
@@ -14,7 +15,15 @@ const BookList: FC<BookListProps> = ({ books }) => {
   return (
     <ul>
       {books.map((book) => (
-        <BookListItem key={getBookId(book)} book={book} />
+        <ViewTransition
+          key={getBookId(book)}
+          default={{
+            [BOOK_DETAIL_TRANSITION.TYPE]: BOOK_DETAIL_TRANSITION.ROW_CLASS,
+            default: 'none',
+          }}
+        >
+          <BookListItem book={book} />
+        </ViewTransition>
       ))}
     </ul>
   );
