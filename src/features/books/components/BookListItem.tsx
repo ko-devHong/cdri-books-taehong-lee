@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react';
 import { type FC, useState } from 'react';
 import type { Book } from '#/api/books/models';
 import { Button } from '#/components/ui/button';
+import LikeButton from '#/features/likes/components/LikeButton';
 import { cn } from '#/lib/utils';
 import { formatPrice, getDisplayPrice, hasSalePrice } from '../utils/price';
 import BookCover from './BookCover';
@@ -31,7 +32,9 @@ const BookListItem: FC<BookListItemProps> = ({ book }) => {
           thumbnail={book.thumbnail}
           title={book.title}
           className="h-17 w-12"
-        />
+        >
+          <LikeButton book={book} className="absolute top-0 right-0 size-4" />
+        </BookCover>
         <div className="ml-12 flex min-w-0 flex-1 items-center gap-4">
           <h3 className="truncate text-text-primary text-title3">
             {book.title}
@@ -70,7 +73,9 @@ const BookListItem: FC<BookListItemProps> = ({ book }) => {
         thumbnail={book.thumbnail}
         title={book.title}
         className="h-70 w-52.5"
-      />
+      >
+        <LikeButton book={book} className="absolute top-2 right-2 size-6" />
+      </BookCover>
       <div className="ml-8 w-90 pt-5">
         <div className="flex items-center gap-4">
           <h3 className="text-text-primary text-title3 leading-6.5">

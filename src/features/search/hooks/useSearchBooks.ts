@@ -2,13 +2,9 @@ import { type InfiniteData, useInfiniteQuery } from '@tanstack/react-query';
 import { uniqBy } from 'es-toolkit';
 import { searchBooks } from '#/api/books';
 import type { SearchBookParams, SearchBookResponse } from '#/api/books/models';
+import PAGING from '#/constants/paging';
 import QUERY_KEYS from '#/constants/queryKeys';
 import { getBookId } from '#/features/books/utils/book';
-
-const SEARCH_BOOK_PAGING = {
-  /** 피그마 주석: 페이지당 10개 아이템 */
-  PAGE_SIZE: 10,
-} as const;
 
 /**
  * @description 다음에 요청할 페이지 번호. 마지막 페이지(is_end)면 undefined.
@@ -46,7 +42,7 @@ const useSearchBooks = ({
           query,
           target,
           page: pageParam,
-          size: SEARCH_BOOK_PAGING.PAGE_SIZE,
+          size: PAGING.PAGE_SIZE,
         },
         signal,
       ),
@@ -58,5 +54,5 @@ const useSearchBooks = ({
   });
 };
 
-export { getNextPageParam, SEARCH_BOOK_PAGING, selectBooks };
+export { getNextPageParam, selectBooks };
 export default useSearchBooks;
