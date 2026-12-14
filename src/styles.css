@@ -64,6 +64,9 @@
   --color-text-primary: #353c49;
   --color-text-secondary: #6d7582;
   --color-text-subtitle: #8d94a0;
+  /* Style 프레임 밖에서 쓰인 색: 목록 구분선, UI/Gray(상세보기 화살표) */
+  --color-divider: #d2d6da;
+  --color-ui-gray: #b1b8c0;
 
   --text-title1: 24px;
   --text-title1--line-height: 24px;

@@ -51,7 +51,7 @@ const RootLayout: FC = () => {
   return (
     <>
       <Header />
-      <main className="mx-auto w-full max-w-[960px] pt-[108px] pb-20">
+      <main className="mx-auto w-full max-w-240 pt-27 pb-20">
         <Outlet />
       </main>
     </>
@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@350;500;700&display=swap',
       },
       {
         rel: 'stylesheet',
